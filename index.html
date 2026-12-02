@@ -1388,6 +1388,35 @@ function applyFilter(filter) {
   });
 }
 
+function mountTravelerSprite(poseKey, shadowCy, shadowRx, imgY) {
+  const spriteUri = MUMU_SPRITES[poseKey] || MUMU_SPRITE;
+  const ns = "http://www.w3.org/2000/svg";
+  const xlinkNs = "http://www.w3.org/1999/xlink";
+  travelerMarker.innerHTML = "";
+
+  const shadow = document.createElementNS(ns, "ellipse");
+  shadow.setAttribute("cx", "0");
+  shadow.setAttribute("cy", String(shadowCy));
+  shadow.setAttribute("rx", String(shadowRx));
+  shadow.setAttribute("ry", "4.8");
+  shadow.setAttribute("fill", "rgba(42, 29, 18, 0.25)");
+
+  const mumuWrap = document.createElementNS(ns, "g");
+  const mumuImg = document.createElementNS(ns, "image");
+  mumuImg.setAttribute("width", "72");
+  mumuImg.setAttribute("height", "72");
+  mumuImg.setAttribute("x", "-36");
+  mumuImg.setAttribute("y", String(imgY));
+  mumuImg.setAttribute("href", spriteUri);
+  mumuImg.setAttributeNS(xlinkNs, "xlink:href", spriteUri);
+  mumuWrap.appendChild(mumuImg);
+
+  travelerMarker.appendChild(shadow);
+  travelerMarker.appendChild(mumuWrap);
+  travelerMarker.style.display = "block";
+  return { shadow, mumuWrap };
+}
+
 function animateTravelerOnPath(pathEl, mode, poseKey) {
   if (animRafId) {
     cancelAnimationFrame(animRafId);
@@ -1404,32 +1433,7 @@ function animateTravelerOnPath(pathEl, mode, poseKey) {
     return;
   }
 
-  const spriteUri = MUMU_SPRITES[poseKey] || MUMU_SPRITE;
-  const ns = "http://www.w3.org/2000/svg";
-  const xlinkNs = "http://www.w3.org/1999/xlink";
-  travelerMarker.innerHTML = "";
-
-  const shadow = document.createElementNS(ns, "ellipse");
-  shadow.setAttribute("cx", "0");
-  shadow.setAttribute("cy", "23");
-  shadow.setAttribute("rx", "18");
-  shadow.setAttribute("ry", "5");
-  shadow.setAttribute("fill", "rgba(42, 29, 18, 0.25)");
-
-  const mumuWrap = document.createElementNS(ns, "g");
-  const mumuImg = document.createElementNS(ns, "image");
-  mumuImg.setAttribute("width", "72");
-  mumuImg.setAttribute("height", "72");
-  mumuImg.setAttribute("x", "-36");
-  mumuImg.setAttribute("y", "-44");
-  mumuImg.setAttribute("href", spriteUri);
-  mumuImg.setAttributeNS(xlinkNs, "xlink:href", spriteUri);
-  mumuWrap.appendChild(mumuImg);
-
-  travelerMarker.appendChild(shadow);
-  travelerMarker.appendChild(mumuWrap);
-  travelerMarker.style.display = "block";
-
+  const { shadow, mumuWrap } = mountTravelerSprite(poseKey, 23, 18, -44);
   const duration = Math.max(2000, Math.min(3500, totalLen * 5.2));
   let startTs = null;
 
@@ -1468,25 +1472,72 @@ function animateTravelerOnPath(pathEl, mode, poseKey) {
   animRafId = requestAnimationFrame(step);
 }
 
+function animateTravelerAtPoint(stop, poseKey) {
+  if (animRafId) {
+    cancelAnimationFrame(animRafId);
+    animRafId = null;
+  }
+  if (!stop) {
+    travelerMarker.style.display = "none";
+    return;
+  }
+
+  const cx = Math.min(726, Math.max(42, (stop.x / 100) * 768));
+  const cy = Math.min(1348, Math.max(82, (stop.y / 100) * 1376));
+  const { shadow, mumuWrap } = mountTravelerSprite(poseKey, -10, 16, -76);
+  travelerMarker.setAttribute("transform", "translate(" + cx.toFixed(1) + "," + cy.toFixed(1) + ")");
+
+  function step(ts) {
+    let hop = -Math.abs(Math.sin(ts / 210)) * 7.5;
+    let rock = Math.sin(ts / 340) * 5.2;
+    let sScale = 1 - Math.abs(Math.sin(ts / 210)) * 0.22;
+
+    if (poseKey === "ninja") {
+      hop = -Math.abs(Math.sin(ts / 150)) * 9.5;
+      rock = Math.sin(ts / 220) * 6.5;
+      sScale = 1 - Math.abs(Math.sin(ts / 150)) * 0.28;
+    } else if (poseKey === "scarf") {
+      hop = -Math.abs(Math.sin(ts / 180)) * 3.8;
+      rock = Math.sin(ts / 95) * 4.5;
+      sScale = 1 - Math.abs(Math.sin(ts / 180)) * 0.14;
+    } else if (poseKey === "boss") {
+      hop = Math.sin(ts / 480) * 1.8;
+      rock = Math.sin(ts / 520) * 3.0;
+      sScale = 0.94 + Math.sin(ts / 480) * 0.04;
+    } else if (poseKey === "darkface") {
+      hop = -Math.abs(Math.sin(ts / 260)) * 3.0;
+      rock = Math.sin(ts / 170) * 4.8;
+      sScale = 1 - Math.abs(Math.sin(ts / 260)) * 0.12;
+    }
+
+    mumuWrap.setAttribute("transform", "translate(0," + hop.toFixed(1) + ") rotate(" + rock.toFixed(1) + ")");
+    shadow.setAttribute("transform", "scale(" + sScale.toFixed(2) + ",1)");
+    animRafId = requestAnimationFrame(step);
+  }
+  animRafId = requestAnimationFrame(step);
+}
+
 function updateRoutesAndTimeline(stop) {
   const curOrder = stop ? stop.order : 0;
   const activeRoute = stop ? stop.routeId : null;
+  const isCity = Boolean(stop && stop.type === "city");
 
   svgPathMap.forEach((p, id) => {
     const legOrder = Number(p.dataset.order);
     p.classList.remove("visited", "active");
     if (!stop) return;
     if (id === activeRoute) {
-      p.classList.add("active");
+      p.classList.add(isCity && id !== "machu-loop" ? "visited" : "active");
     } else if (legOrder < curOrder && id !== "machu-loop") {
       p.classList.add("visited");
     }
   });
 
-  if (stop && activeRoute && svgPathMap.has(activeRoute)) {
+  if (stop && isCity) {
+    animateTravelerAtPoint(stop, getMumuForStop(stop).pose);
+  } else if (stop && activeRoute && svgPathMap.has(activeRoute)) {
     const activePath = svgPathMap.get(activeRoute);
-    const mumu = getMumuForStop(stop);
-    animateTravelerOnPath(activePath, activePath.dataset.mode, mumu.pose);
+    animateTravelerOnPath(activePath, activePath.dataset.mode, getMumuForStop(stop).pose);
   } else {
     if (animRafId) cancelAnimationFrame(animRafId);
     travelerMarker.style.display = "none";
