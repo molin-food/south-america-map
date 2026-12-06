@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>2027 南美探險 × 美食地圖｜公開線上狀態頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6efe2;
+      --card: #fffaf0;
+      --ink: #2b1d12;
+      --muted: #6f5843;
+      --gold: #c79c4c;
+      --gold-deep: #966c22;
+      --line: rgba(150, 108, 34, 0.25);
+      --green-bg: #e7f6ed;
+      --green-fg: #186a3b;
+      --yellow-bg: #fef6df;
+      --yellow-fg: #9a6700;
+      --red-bg: #fdeaea;
+      --red-fg: #a61d24;
+      --shadow: 0 10px 28px rgba(43, 29, 18, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(199, 156, 76, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(158, 42, 43, 0.07) 0%, transparent 45%);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+      padding: 20px 16px 48px;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(180deg, #fffdf7 0%, var(--card) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow), inset 0 0 0 4px rgba(199, 156, 76, 0.12);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-deep);
+      background: rgba(199, 156, 76, 0.16);
+      border: 1px solid rgba(199, 156, 76, 0.45);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .overall-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green-fg); }
+    .pill-yellow { background: var(--yellow-bg); color: var(--yellow-fg); }
+    .pill-red { background: var(--red-bg); color: var(--red-fg); }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--gold-deep);
+      background: linear-gradient(180deg, #fffaf0, #f3e4c3);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(150, 108, 34, 0.18); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .live-note { font-size: 12px; color: var(--muted); text-align: right; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 19px; font-weight: 900; margin: 3px 0; font-family: "Noto Serif TC", serif; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .audit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+    .audit-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-fg);
+      border: 1px solid rgba(24, 106, 59, 0.25);
+    }
+    .audit-chip.warn { background: var(--yellow-bg); color: var(--yellow-fg); border-color: rgba(154, 103, 0, 0.25); }
+    .panel {
+      background: var(--card);
+      border: 1.5px solid rgba(199, 156, 76, 0.55);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .panel-title {
+      margin: 0 0 12px;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 10px;
+    }
+    .portal-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .portal-card:hover { border-color: var(--gold-deep); transform: translateY(-1px); }
+    .portal-icon { font-size: 22px; flex-shrink: 0; }
+    .portal-meta { min-width: 0; flex: 1; }
+    .portal-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .portal-desc { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .portal-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(199, 156, 76, 0.16);
+      color: var(--gold-deep);
+      flex-shrink: 0;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold-deep);
+      color: #fffaf0;
+      border-color: var(--gold-deep);
+    }
+    .search-box {
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      min-width: 220px;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(150, 108, 34, 0.14); vertical-align: middle; }
+    th { background: rgba(199, 156, 76, 0.14); color: var(--ink); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-synced { background: var(--green-bg); color: var(--green-fg); }
+    .badge-warn { background: var(--yellow-bg); color: var(--yellow-fg); }
+    .badge-err { background: var(--red-bg); color: var(--red-fg); }
+    a.inline-link { color: var(--gold-deep); font-weight: 700; text-decoration: none; }
+    a.inline-link:hover { text-decoration: underline; }
+    .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .repo-card { background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .repo-card h3 { margin: 0 0 6px; font-size: 15px; font-family: "Noto Serif TC", serif; }
+    .repo-meta { font-size: 12.5px; color: var(--muted); margin: 3px 0; }
+    @media (max-width: 720px) {
+      body { padding: 12px 10px 36px; }
+      .hero { padding: 16px; }
+      .hero-actions { align-items: flex-start; }
+      .live-note { text-align: left; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">🌐 公開線上版（已隱私去敏 · noindex）</span>
+          <h1>🧭 2027 南美探險 × 美食地圖｜同步狀態總覽儀表板</h1>
+          <p class="sub">集中追蹤南美 5+1 互動地圖、3D 地球儀原型、美食主站與核心規劃文件之最後更新時間與雲端一致性</p>
+        </div>
+        <div class="hero-actions">
+          <div id="overall-pill" class="overall-pill pill-green">🟢 載入檢查中…</div>
+          <button id="refresh-btn" class="btn" type="button">🔄 即時重檢 GitHub 線上狀態</button>
+          <div id="live-status-text" class="live-note">快照建立：2026/12/06 17:32:34 (UTC+8)</div>
+        </div>
+      </div>
+
+      <div id="kpi-grid" class="kpi-grid"></div>
+      <div id="audit-strip" class="audit-strip"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">
+        <span>🚀 一鍵快速傳送門</span>
+        <span style="font-size:12px;font-weight:500;color:var(--muted);">公開頁均設 noindex 並嚴格去敏</span>
+      </h2>
+      <div id="portal-grid" class="portal-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="all">✨ 全部顯示</button>
+          <button class="tab-btn" type="button" data-tab="maps">🗺️ 南美互動地圖</button>
+          <button class="tab-btn" type="button" data-tab="food">🍜 美食主站 & 3D 原型</button>
+          <button class="tab-btn" type="button" data-tab="docs">📄 南美規劃文件</button>
+          <button class="tab-btn" type="button" data-tab="repos">📦 倉庫 Commit 紀錄</button>
+        </div>
+        <input id="search-input" class="search-box" type="search" placeholder="搜尋檔名、狀態或關鍵字…" />
+      </div>
+
+      <div id="sections-container"></div>
+    </section>
+  </div>
+
+  <script>
+    const SNAPSHOT = {"generatedAt": "2026/12/06 17:32:34", "generatedIso": "2026-12-06T17:32:34.330963+08:00", "willPush": true, "saMaps": [{"label": "私人完整版（含憑證金額）", "relPath": "2027_南美不回頭大滿貫互動地圖.html", "localHref": "./2027_南美不回頭大滿貫互動地圖.html", "mtime": "2026/12/04 16:18:29", "mtimeIso": "2026-12-04T16:18:29.922035+08:00", "size": "1.66 MB", "blob": "b9b0c7f30b01111c7efb87f103ecdcca2583c36b", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "朋友分享版（本地原檔）", "relPath": "2027_南美不回頭大滿貫互動地圖_朋友分享版.html", "localHref": "./2027_南美不回頭大滿貫互動地圖_朋友分享版.html", "mtime": "2026/12/04 09:56:37", "mtimeIso": "2026-12-04T09:56:37.661710+08:00", "size": "1.63 MB", "blob": "a224a4887de10081550d9f2a73ea92cffa597b99", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "爸媽精美版（本地原檔）", "relPath": "2027_南美不回頭大滿貫互動地圖_爸媽精美版.html", "localHref": "./2027_南美不回頭大滿貫互動地圖_爸媽精美版.html", "mtime": "2026/12/04 09:56:38", "mtimeIso": "2026-12-04T09:56:38.957129+08:00", "size": "1.63 MB", "blob": "021cbf23918b3c917241799cc89be6be36d1b236", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "線上爸媽版（GitHub Pages）", "relPath": "github-pages-upload/index.html", "localHref": "./github-pages-upload/index.html", "mtime": "2026/12/04 09:56:38", "mtimeIso": "2026-12-04T09:56:38.957129+08:00", "size": "1.63 MB", "blob": "021cbf23918b3c917241799cc89be6be36d1b236", "remoteName": "index.html", "remoteBlob": "021cbf23918b3c917241799cc89be6be36d1b236", "publicUrl": "https://molin-food.github.io/south-america-map/", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "線上朋友版（GitHub Pages）", "relPath": "github-pages-upload/friends.html", "localHref": "./github-pages-upload/friends.html", "mtime": "2026/12/04 09:56:37", "mtimeIso": "2026-12-04T09:56:37.661710+08:00", "size": "1.63 MB", "blob": "a224a4887de10081550d9f2a73ea92cffa597b99", "remoteName": "friends.html", "remoteBlob": "a224a4887de10081550d9f2a73ea92cffa597b99", "publicUrl": "https://molin-food.github.io/south-america-map/friends.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "線上個人加密版（AES-256-GCM）", "relPath": "github-pages-upload/me.html", "localHref": "./github-pages-upload/me.html", "mtime": "2026/12/06 09:43:54", "mtimeIso": "2026-12-06T09:43:54.810848+08:00", "size": "2.33 MB", "blob": "4ef2d1e66f18265c375db7cb7733902177667d31", "remoteName": "me.html", "remoteBlob": "4ef2d1e66f18265c375db7cb7733902177667d31", "publicUrl": "https://molin-food.github.io/south-america-map/me.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "狀態總覽儀表板（本地完整版）", "relPath": "2027_南美與美食地圖_同步狀態總覽.html", "localHref": "./2027_南美與美食地圖_同步狀態總覽.html", "mtime": "2026/12/06 17:32:34", "mtimeIso": "2026-12-06T17:32:34.330963+08:00", "size": "即時生成", "blob": "", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 本地最新快照", "isSelfStatus": false}, {"label": "狀態總覽儀表板（公開線上版）", "relPath": "github-pages-upload/status.html", "localHref": "./github-pages-upload/status.html", "mtime": "2026/12/06 17:32:34", "mtimeIso": "2026-12-06T17:32:34.330963+08:00", "size": "即時生成", "blob": "", "remoteName": "status.html", "remoteBlob": "", "publicUrl": "https://molin-food.github.io/south-america-map/status.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": true}], "protoFiles": [{"project": "3D 地球儀原型", "name": "prototype/index.html", "mtime": "2026/12/04 15:05:10", "mtimeIso": "2026-12-04T15:05:10.274754+08:00", "size": "5.3 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/app.js", "mtime": "2026/12/04 15:07:46", "mtimeIso": "2026-12-04T15:07:46.229121+08:00", "size": "103.7 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/themes.js", "mtime": "2026/12/06 17:32:25", "mtimeIso": "2026-12-06T17:32:25.370241+08:00", "size": "38.0 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/styles.css", "mtime": "2026/12/04 15:05:08", "mtimeIso": "2026-12-04T15:05:08.993227+08:00", "size": "28.8 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/assets/mumu/ (16 張 256×256)", "mtime": "2026/12/02 19:23:07", "mtimeIso": "2026-12-02T19:23:07.458000+08:00", "size": "985.1 KB", "state": "synced", "statusText": "🟢 16/16 高畫質貼圖齊全"}], "foodFiles": [{"project": "美食部落格主站", "name": "index.html", "mtime": "2026/12/04 15:52:05", "mtimeIso": "2026-12-04T15:52:05.774504+08:00", "size": "100.0 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "data.js", "mtime": "2026/12/06 09:48:06", "mtimeIso": "2026-12-06T09:48:06.290548+08:00", "size": "4.32 MB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "diary.js", "mtime": "2026/12/06 09:47:59", "mtimeIso": "2026-12-06T09:47:59.214913+08:00", "size": "3.45 MB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "planner.js", "mtime": "2026/12/04 15:08:25", "mtimeIso": "2026-12-04T15:08:25.329623+08:00", "size": "155.0 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "photos.public.js", "mtime": "2026/12/02 14:10:17", "mtimeIso": "2026-12-02T14:10:17.224594+08:00", "size": "453.8 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "hours.js", "mtime": "2026/12/06 09:48:08", "mtimeIso": "2026-12-06T09:48:08.732360+08:00", "size": "103.8 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "metro.js", "mtime": "2026/11/18 11:07:10", "mtimeIso": "2026-11-18T11:07:10.638671+08:00", "size": "14.7 KB", "state": "synced", "statusText": "🟢 與遠端 main 一致"}, {"project": "美食部落格主站", "name": "meal_overrides.js", "mtime": "2026/11/20 16:35:35", "mtimeIso": "2026-11-20T16:35:35.448818+08:00", "size": "12.5 KB", "state": "synced", "statusText": "🟢 與遠端 main 一致"}], "foodDirtyCount": 42, "mdDocs": [{"category": "主控總表", "name": "2027_南美探險_完整修正版主控行程表.md", "mtime": "2026/12/05 23:48:51", "mtimeIso": "2026-12-05T23:48:51.937367+08:00", "size": "37.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "行前待辦", "name": "2027_南美探險_行前預訂與待辦Checklist.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.104693+08:00", "size": "14.2 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "健行裝備", "name": "2027_南美探險_健行裝備Checklist.md", "mtime": "2026/12/05 23:51:09", "mtimeIso": "2026-12-05T23:51:09.973047+08:00", "size": "28.4 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "旅行社包車", "name": "2027_南美探險_各地口碑旅行社與包車總整理.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.217802+08:00", "size": "20.7 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "巴塔哥尼亞租車", "name": "2027_南美探險_巴塔哥尼亞自排租車完整比價表.md", "mtime": "2026/12/01 11:08:45", "mtimeIso": "2026-12-01T11:08:45.518157+08:00", "size": "10.3 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "包團比價（秘玻智）", "name": "2027_南美包團比價_秘魯玻利維亞與阿塔卡馬.md", "mtime": "2026/12/02 22:34:02", "mtimeIso": "2026-12-02T22:34:02.264125+08:00", "size": "13.1 KB", "state": "warn", "statusText": "🟡 新增未備份至 Git"}, {"category": "包團比價（阿巴）", "name": "2027_南美包團比價_阿根廷與巴西.md", "mtime": "2026/12/06 00:22:30", "mtimeIso": "2026-12-06T00:22:30.542142+08:00", "size": "34.5 KB", "state": "warn", "statusText": "🟡 新增未備份至 Git"}, {"category": "除錯稽核報告", "name": "2027_南美探險_除錯稽核報告.md", "mtime": "2026/11/24 16:39:58", "mtimeIso": "2026-11-24T16:39:58.916049+08:00", "size": "13.7 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "專案規則", "name": "AGENTS.md", "mtime": "2026/12/06 17:29:36", "mtimeIso": "2026-12-06T17:29:36.838726+08:00", "size": "9.9 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/01_chile_0408_0417.md", "mtime": "2026/12/04 16:14:21", "mtimeIso": "2026-12-04T16:14:21.305901+08:00", "size": "15.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/02a_argentina_A_0418_0424.md", "mtime": "2026/11/24 20:50:18", "mtimeIso": "2026-11-24T20:50:18.553128+08:00", "size": "10.9 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "分區行程", "name": "sections/02b_argentina_B_0418_0424.md", "mtime": "2026/11/28 19:11:31", "mtimeIso": "2026-11-28T19:11:31.647226+08:00", "size": "13.8 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "分區行程", "name": "sections/03_iguazu_rio_0425_0427.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.334011+08:00", "size": "9.2 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/04_peru_0428_0504.md", "mtime": "2026/12/02 16:24:43", "mtimeIso": "2026-12-02T16:24:43.367120+08:00", "size": "16.0 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/05_bolivia_0505_0509.md", "mtime": "2026/12/04 16:14:36", "mtimeIso": "2026-12-04T16:14:36.886943+08:00", "size": "16.5 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/06_return_lax_0510_0513.md", "mtime": "2026/12/04 16:14:27", "mtimeIso": "2026-12-04T16:14:27.066234+08:00", "size": "8.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}], "audits": [{"ok": true, "label": "🛡️ 過期舊飯店殘留掃描：0 筆"}, {"ok": true, "label": "🔐 公開/原型機敏資訊掃描：0 筆"}, {"ok": true, "label": "🔑 me.html AES-256-GCM 加解密驗證：通過"}, {"ok": true, "label": "⚙️ 南美 3 版 JS 引擎一致（591eea52be1f）"}, {"ok": true, "label": "🌎 3D 原型對齊：南美 13 站 · 16/16 張 256px 姆姆"}], "repos": {"saPublic": {"sha": "36d2367432641c04f2e4aac403caf3f251fb1d73", "short": "36d2367", "date": "2026/12/06 09:44:25", "iso": "2026-12-06T01:44:25Z", "msg": "Sync single-pass flight Mumu animation, LA 603/602 booking & rebuilt me.html"}, "saPrivate": {"sha": "dfdf50646db643424e7ed1e5eec5d24d9ad634ce", "short": "dfdf506", "date": "2026/12/06 09:44:38", "msg": "Sync single-pass flight Mumu animation, LA 603/602 booking & rebuilt me.html"}, "protoLocal": {"sha": "ebd7e8708c5016ac3130d1e928c85987b5aeaf92", "short": "ebd7e87", "date": "2026/12/06 17:32:29", "msg": "Sync interactive maps, 3D prototype & status dashboard (2026-12-06 17:32)", "branch": "feature/3d-globe-prototype"}, "foodMainRemote": {"sha": "fa51530d9ac89093ffbb19a9edfd210fa9c2dccd", "short": "fa51530", "date": "2026/12/01 15:26:32", "iso": "2026-12-01T07:26:32Z", "msg": "Merge pull request #2 from molin-food/gsc-setup"}}};
+    const PORTALS = [{"icon": "🗺️", "title": "南美爸媽版（公開）", "desc": "molin-food.github.io/south-america-map/", "url": "https://molin-food.github.io/south-america-map/", "tag": "Pages"}, {"icon": "🧭", "title": "南美朋友版（公開）", "desc": "south-america-map/friends.html", "url": "https://molin-food.github.io/south-america-map/friends.html", "tag": "Pages"}, {"icon": "🔐", "title": "南美個人加密版", "desc": "south-america-map/me.html", "url": "https://molin-food.github.io/south-america-map/me.html", "tag": "AES-GCM"}, {"icon": "🍜", "title": "美食部落格主站", "desc": "molin-food.github.io/", "url": "https://molin-food.github.io/", "tag": "主站"}, {"icon": "🌎", "title": "3D 地球儀原型（本機）", "desc": "localhost:8000/prototype/", "url": "http://localhost:8000/prototype/", "tag": "本機預覽"}, {"icon": "📦", "title": "GitHub：南美公開倉庫", "desc": "molin-food/south-america-map", "url": "https://github.com/molin-food/south-america-map", "tag": "GitHub"}, {"icon": "📦", "title": "GitHub：美食主站倉庫", "desc": "molin-food/molin-food.github.io", "url": "https://github.com/molin-food/molin-food.github.io", "tag": "GitHub"}];
+    const IS_PUBLIC = true;
+
+    let activeTab = "all";
+    let searchQuery = "";
+    let liveState = {
+      checkedAt: null,
+      saRemoteHead: SNAPSHOT.repos.saPublic || null,
+      saRemoteBlobs: null,
+      foodRemoteHead: SNAPSHOT.repos.foodMainRemote || null,
+      errorNote: ""
+    };
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtIsoTpe(iso) {
+      if (!iso) return "—";
+      try {
+        const d = new Date(iso);
+        return new Intl.DateTimeFormat("zh-TW", {
+          timeZone: "Asia/Taipei",
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit",
+          hour12: false
+        }).format(d);
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function badgeClass(st) {
+      if (st === "synced") return "badge badge-synced";
+      if (st === "err") return "badge badge-err";
+      return "badge badge-warn";
+    }
+
+    function computeMapRowStatus(row) {
+      if (!row.remoteName) {
+        return { state: row.syncState, label: row.syncLabel, remoteSha: "—" };
+      }
+      const blobs = liveState.saRemoteBlobs;
+      if (!blobs) {
+        return {
+          state: row.syncState,
+          label: row.syncLabel,
+          remoteSha: row.remoteBlob ? row.remoteBlob.slice(0, 8) : "—"
+        };
+      }
+      const rSha = blobs[row.remoteName] || "";
+      if (row.isSelfStatus) {
+        const headIso = liveState.saRemoteHead && liveState.saRemoteHead.iso;
+        const up = Boolean(rSha) && (!headIso || new Date(headIso).getTime() >= new Date(SNAPSHOT.generatedIso).getTime() - 120000);
+        return {
+          state: up ? "synced" : "warn",
+          label: up ? "🟢 線上與本次同步一致" : "🟡 待推送更新",
+          remoteSha: rSha ? rSha.slice(0, 8) : "尚未上傳"
+        };
+      }
+      if (!rSha) {
+        return { state: "err", label: "🔴 線上找不到檔案", remoteSha: "缺少" };
+      }
+      if (rSha === row.blob) {
+        return { state: "synced", label: "🟢 線上與本地完全一致", remoteSha: rSha.slice(0, 8) };
+      }
+      return { state: "warn", label: "🟡 本地與線上 Blob 不同", remoteSha: rSha.slice(0, 8) };
+    }
+
+    function renderTop() {
+      const mapStates = SNAPSHOT.saMaps.map(computeMapRowStatus);
+      const hasErr = mapStates.some(s => s.state === "err");
+      const hasWarn = mapStates.some(s => s.state === "warn");
+
+      const pill = document.getElementById("overall-pill");
+      if (hasErr) {
+        pill.className = "overall-pill pill-red";
+        pill.textContent = "🔴 偵測到遠端不同步或異常";
+      } else if (hasWarn) {
+        pill.className = "overall-pill pill-yellow";
+        pill.textContent = "🟡 部分項目待推送或原型開發中";
+      } else {
+        pill.className = "overall-pill pill-green";
+        pill.textContent = "🟢 全數互動地圖同步一致";
+      }
+
+      const syncedMaps = mapStates.filter(s => s.state === "synced").length;
+      const saHead = liveState.saRemoteHead || {};
+      const foodHead = liveState.foodRemoteHead || {};
+      const dirtyDocs = SNAPSHOT.mdDocs.filter(d => d.state !== "synced").length;
+
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="kpi">
+          <div class="kpi-label">南美互動地圖 & 狀態頁</div>
+          <div class="kpi-val">${syncedMaps} / ${SNAPSHOT.saMaps.length} 對齊</div>
+          <div class="kpi-sub">線上最新：${esc(saHead.date || "—")} (${esc(saHead.short || "—")})</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">美食 3D 地球儀原型</div>
+          <div class="kpi-val">${esc(SNAPSHOT.repos.protoLocal.branch || "feature/3d-globe-prototype")}</div>
+          <div class="kpi-sub">最新提交：${esc(SNAPSHOT.repos.protoLocal.date || "—")} (${esc(SNAPSHOT.repos.protoLocal.short || "—")})</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">美食部落格主站</div>
+          <div class="kpi-val">${SNAPSHOT.foodDirtyCount > 0 ? "🟡 本地待發布" : "🟢 已同步"}</div>
+          <div class="kpi-sub">線上最新：${esc(foodHead.date || "—")} · 本機異動 ${SNAPSHOT.foodDirtyCount} 檔</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">南美規劃 Markdown</div>
+          <div class="kpi-val">${SNAPSHOT.mdDocs.length} 份文件</div>
+          <div class="kpi-sub">${dirtyDocs === 0 ? "🟢 全部已備份私人倉庫" : "🟡 " + dirtyDocs + " 份本機修改尚未備份"}</div>
+        </div>
+      `;
+
+      document.getElementById("audit-strip").innerHTML = SNAPSHOT.audits.map(a =>
+        `<span class="audit-chip ${a.ok ? "" : "warn"}">${esc(a.label)}</span>`
+      ).join("");
+
+      document.getElementById("portal-grid").innerHTML = PORTALS.map(p => `
+        <a class="portal-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+          <span class="portal-icon">${esc(p.icon)}</span>
+          <div class="portal-meta">
+            <div class="portal-name">${esc(p.title)}</div>
+            <div class="portal-desc">${esc(p.desc)}</div>
+          </div>
+          <span class="portal-tag">${esc(p.tag)}</span>
+        </a>
+      `).join("");
+    }
+
+    function matchesSearch(parts) {
+      if (!searchQuery) return true;
+      return parts.join(" ").toLowerCase().includes(searchQuery);
+    }
+
+    function renderSections() {
+      const box = document.getElementById("sections-container");
+      const htmlParts = [];
+
+      if (activeTab === "all" || activeTab === "maps") {
+        const rows = SNAPSHOT.saMaps.filter(r => matchesSearch([r.label, r.relPath, r.publicUrl])).map(r => {
+          const st = computeMapRowStatus(r);
+          const linkCell = r.publicUrl
+            ? `<a class="inline-link" href="${esc(r.publicUrl)}" target="_blank" rel="noopener">開啟線上版 ↗</a>`
+            : (!IS_PUBLIC && r.localHref ? `<a class="inline-link" href="${esc(r.localHref)}" target="_blank" rel="noopener">開啟本地檔 ↗</a>` : "僅本機");
+          return `
+            <tr>
+              <td><strong>${esc(r.label)}</strong><div class="mono" style="color:var(--muted);">${esc(r.relPath)}</div></td>
+              <td>${esc(r.mtime)}</td>
+              <td>${esc(r.size)}</td>
+              <td class="mono">${r.blob ? esc(r.blob.slice(0, 8)) : "—"}</td>
+              <td class="mono">${esc(st.remoteSha)}</td>
+              <td>${linkCell}</td>
+              <td><span class="${badgeClass(st.state)}">${esc(st.label)}</span></td>
+            </tr>
+          `;
+        }).join("");
+
+        htmlParts.push(`
+          <h3 style="margin:6px 0 8px;font-family:'Noto Serif TC',serif;">🗺️ 南美互動地圖 & 狀態總覽頁</h3>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <thead>
+                <tr><th>版本 / 檔案</th><th>最後修改時間</th><th>大小</th><th>本地 Blob</th><th>線上 Blob</th><th>連結</th><th>同步燈號</th></tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="7">無符合搜尋項目</td></tr>'}</tbody>
+            </table>
+          </div>
+        `);
+      }
+
+      if (activeTab === "all" || activeTab === "food") {
+        const combined = [...SNAPSHOT.protoFiles, ...SNAPSHOT.foodFiles]
+          .filter(r => matchesSearch([r.project, r.name, r.statusText]));
+        const rows = combined.map(r => `
+          <tr>
+            <td><strong>${esc(r.project)}</strong></td>
+            <td class="mono">${esc(r.name)}</td>
+            <td>${esc(r.mtime)}</td>
+            <td>${esc(r.size)}</td>
+            <td><span class="${badgeClass(r.state)}">${esc(r.statusText)}</span></td>
+          </tr>
+        `).join("");
+
+        htmlParts.push(`
+          <h3 style="margin:6px 0 8px;font-family:'Noto Serif TC',serif;">🍜 美食地圖 3D 地球儀原型 & 主站檔案</h3>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <thead>
+                <tr><th>專案</th><th>檔案 / 資產</th><th>本地最後修改時間</th><th>大小</th><th>狀態</th></tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="5">無符合搜尋項目</td></tr>'}</tbody>
+            </table>
+          </div>
+        `);
+      }
+
+      if (activeTab === "all" || activeTab === "docs") {
+        const rows = SNAPSHOT.mdDocs.filter(d => matchesSearch([d.category, d.name, d.statusText])).map(d => `
+          <tr>
+            <td>${esc(d.category)}</td>
+            <td class="mono">${esc(d.name)}</td>
+            <td>${esc(d.mtime)}</td>
+            <td>${esc(d.size)}</td>
+            <td><span class="${badgeClass(d.state)}">${esc(d.statusText)}</span></td>
+          </tr>
+        `).join("");
+
+        htmlParts.push(`
+          <h3 style="margin:6px 0 8px;font-family:'Noto Serif TC',serif;">📄 南美核心規劃 Markdown 文件</h3>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <thead>
+                <tr><th>分類</th><th>檔案名稱</th><th>最後修改時間</th><th>大小</th><th>Git 備份狀態</th></tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="5">無符合搜尋項目</td></tr>'}</tbody>
+            </table>
+          </div>
+        `);
+      }
+
+      if (activeTab === "all" || activeTab === "repos") {
+        const saPub = liveState.saRemoteHead || {};
+        const foodPub = liveState.foodRemoteHead || {};
+        const saPriv = SNAPSHOT.repos.saPrivate || {};
+        const proto = SNAPSHOT.repos.protoLocal || {};
+        htmlParts.push(`
+          <h3 style="margin:6px 0 8px;font-family:'Noto Serif TC',serif;">📦 四大倉庫最新 Commit 追蹤</h3>
+          <div class="repo-grid">
+            <div class="repo-card">
+              <h3>🌐 南美公開網頁 (south-america-map)</h3>
+              <div class="repo-meta">分支：<span class="mono">main</span> · Commit：<span class="mono">${esc(saPub.short || "—")}</span></div>
+              <div class="repo-meta">時間：${esc(saPub.date || "—")}</div>
+              <div class="repo-meta">訊息：${esc(saPub.msg || "—")}</div>
+            </div>
+            <div class="repo-card">
+              <h3>🔒 南美私人備份 (2027-south-america-trip)</h3>
+              <div class="repo-meta">分支：<span class="mono">main</span> · Commit：<span class="mono">${esc(saPriv.short || "—")}</span></div>
+              <div class="repo-meta">時間：${esc(saPriv.date || "—")}</div>
+              <div class="repo-meta">訊息：${esc(saPriv.msg || "—")}</div>
+            </div>
+            <div class="repo-card">
+              <h3>🌎 3D 地球儀原型（僅本地）</h3>
+              <div class="repo-meta">分支：<span class="mono">${esc(proto.branch || "feature/3d-globe-prototype")}</span> · Commit：<span class="mono">${esc(proto.short || "—")}</span></div>
+              <div class="repo-meta">時間：${esc(proto.date || "—")}</div>
+              <div class="repo-meta">訊息：${esc(proto.msg || "—")}</div>
+            </div>
+            <div class="repo-card">
+              <h3>🍜 美食部落格主站 (molin-food.github.io)</h3>
+              <div class="repo-meta">分支：<span class="mono">main</span> · Commit：<span class="mono">${esc(foodPub.short || "—")}</span></div>
+              <div class="repo-meta">時間：${esc(foodPub.date || "—")}</div>
+              <div class="repo-meta">訊息：${esc(foodPub.msg || "—")}</div>
+            </div>
+          </div>
+        `);
+      }
+
+      box.innerHTML = htmlParts.join("");
+    }
+
+    async function refreshLiveGithub() {
+      const btn = document.getElementById("refresh-btn");
+      const statusEl = document.getElementById("live-status-text");
+      btn.disabled = true;
+      statusEl.textContent = `快照：${SNAPSHOT.generatedAt} ｜ 正在向 GitHub API 查驗最新狀態…`;
+      try {
+        const [saC, saFiles, foodC] = await Promise.all([
+          fetch("https://api.github.com/repos/molin-food/south-america-map/commits?per_page=1", { cache: "no-store" }),
+          fetch("https://api.github.com/repos/molin-food/south-america-map/contents", { cache: "no-store" }),
+          fetch("https://api.github.com/repos/molin-food/molin-food.github.io/commits?per_page=1", { cache: "no-store" })
+        ]);
+        if (!saC.ok || !saFiles.ok) throw new Error("GitHub API HTTP " + saC.status);
+
+        const saCommits = await saC.json();
+        const saContents = await saFiles.json();
+        const foodCommits = foodC.ok ? await foodC.json() : [];
+
+        if (Array.isArray(saCommits) && saCommits[0]) {
+          const c = saCommits[0];
+          const iso = c.commit?.author?.date || "";
+          liveState.saRemoteHead = {
+            sha: c.sha,
+            short: c.sha.slice(0, 7),
+            iso,
+            date: fmtIsoTpe(iso),
+            msg: (c.commit?.message || "").split("\n")[0]
+          };
+        }
+        if (Array.isArray(saContents)) {
+          const m = {};
+          saContents.forEach(item => { if (item && item.name) m[item.name] = item.sha; });
+          liveState.saRemoteBlobs = m;
+        }
+        if (Array.isArray(foodCommits) && foodCommits[0]) {
+          const c = foodCommits[0];
+          const iso = c.commit?.author?.date || "";
+          liveState.foodRemoteHead = {
+            sha: c.sha,
+            short: c.sha.slice(0, 7),
+            iso,
+            date: fmtIsoTpe(iso),
+            msg: (c.commit?.message || "").split("\n")[0]
+          };
+        }
+        liveState.checkedAt = fmtIsoTpe(new Date().toISOString());
+        statusEl.textContent = `快照：${SNAPSHOT.generatedAt} ｜ GitHub 即時查驗：${liveState.checkedAt}`;
+      } catch (err) {
+        statusEl.textContent = `快照：${SNAPSHOT.generatedAt} ｜ 即時查驗暫不可用（已顯示內嵌快照）`;
+      } finally {
+        btn.disabled = false;
+        renderTop();
+        renderSections();
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderSections();
+      });
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderSections();
+    });
+    document.getElementById("refresh-btn").addEventListener("click", refreshLiveGithub);
+
+    renderTop();
+    renderSections();
+    refreshLiveGithub();
+  </script>
+</body>
+</html>
