@@ -27,8 +27,13 @@
       --shadow: 0 10px 28px rgba(43, 29, 18, 0.08);
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
       color: var(--ink);
       background: var(--paper);
       background-image:
@@ -38,7 +43,7 @@
       line-height: 1.55;
       padding: 20px 16px 48px;
     }
-    .wrap { max-width: 1220px; margin: 0 auto; }
+    .wrap { width: 100%; max-width: 1220px; margin: 0 auto; }
     .hero {
       background: linear-gradient(180deg, #fffdf7 0%, var(--card) 100%);
       border: 2px solid var(--gold);
@@ -46,6 +51,7 @@
       padding: 22px 24px;
       box-shadow: var(--shadow), inset 0 0 0 4px rgba(199, 156, 76, 0.12);
       margin-bottom: 18px;
+      min-width: 0;
     }
     .hero-top {
       display: flex;
@@ -54,6 +60,7 @@
       align-items: flex-start;
       gap: 14px;
     }
+    .hero-top > div { min-width: 0; max-width: 100%; }
     .eyebrow {
       display: inline-block;
       font-size: 12px;
@@ -64,20 +71,23 @@
       border-radius: 999px;
       padding: 3px 12px;
       margin-bottom: 8px;
+      max-width: 100%;
     }
     h1 {
       margin: 0 0 6px;
       font-family: "Noto Serif TC", Georgia, serif;
-      font-size: clamp(21px, 3vw, 29px);
+      font-size: clamp(20px, 3vw, 29px);
       font-weight: 900;
       color: var(--ink);
+      overflow-wrap: anywhere;
     }
-    .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .sub { margin: 0; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
     .hero-actions {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
+      min-width: 0;
     }
     .overall-pill {
       display: inline-flex;
@@ -88,6 +98,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid currentColor;
+      max-width: 100%;
     }
     .pill-green { background: var(--green-bg); color: var(--green-fg); }
     .pill-yellow { background: var(--yellow-bg); color: var(--yellow-fg); }
@@ -106,10 +117,10 @@
     }
     .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(150, 108, 34, 0.18); }
     .btn:disabled { opacity: 0.6; cursor: wait; }
-    .live-note { font-size: 12px; color: var(--muted); text-align: right; }
+    .live-note { font-size: 12px; color: var(--muted); text-align: right; overflow-wrap: anywhere; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 12px;
       margin-top: 16px;
     }
@@ -118,10 +129,11 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px 14px;
+      min-width: 0;
     }
     .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 19px; font-weight: 900; margin: 3px 0; font-family: "Noto Serif TC", serif; }
-    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 17.5px; font-weight: 900; margin: 3px 0; font-family: "Noto Serif TC", serif; overflow-wrap: anywhere; }
+    .kpi-sub { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
     .audit-strip {
       display: flex;
       flex-wrap: wrap;
@@ -138,6 +150,8 @@
       background: var(--green-bg);
       color: var(--green-fg);
       border: 1px solid rgba(24, 106, 59, 0.25);
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
     .audit-chip.warn { background: var(--yellow-bg); color: var(--yellow-fg); border-color: rgba(154, 103, 0, 0.25); }
     .panel {
@@ -147,6 +161,7 @@
       padding: 18px 20px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
+      min-width: 0;
     }
     .panel-title {
       margin: 0 0 12px;
@@ -161,7 +176,7 @@
     }
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr));
       gap: 10px;
     }
     .portal-card {
@@ -174,6 +189,7 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 10px 12px;
+      min-width: 0;
       transition: border-color 0.15s ease, transform 0.12s ease;
     }
     .portal-card:hover { border-color: var(--gold-deep); transform: translateY(-1px); }
@@ -198,7 +214,7 @@
       justify-content: space-between;
       margin-bottom: 14px;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
     .tab-btn {
       border: 1px solid var(--line);
       background: #fffdf8;
@@ -221,14 +237,16 @@
       border-radius: 10px;
       padding: 7px 12px;
       font-size: 13px;
-      min-width: 220px;
+      min-width: 0;
+      width: 240px;
+      max-width: 100%;
     }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(150, 108, 34, 0.14); vertical-align: middle; }
     th { background: rgba(199, 156, 76, 0.14); color: var(--ink); font-weight: 700; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -244,16 +262,20 @@
     .badge-err { background: var(--red-bg); color: var(--red-fg); }
     a.inline-link { color: var(--gold-deep); font-weight: 700; text-decoration: none; }
     a.inline-link:hover { text-decoration: underline; }
-    .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .repo-card { background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+    .repo-card { background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
     .repo-card h3 { margin: 0 0 6px; font-size: 15px; font-family: "Noto Serif TC", serif; }
-    .repo-meta { font-size: 12.5px; color: var(--muted); margin: 3px 0; }
+    .repo-meta { font-size: 12.5px; color: var(--muted); margin: 3px 0; overflow-wrap: anywhere; }
     @media (max-width: 720px) {
       body { padding: 12px 10px 36px; }
       .hero { padding: 16px; }
+      .panel { padding: 14px; }
       .hero-actions { align-items: flex-start; }
       .live-note { text-align: left; }
       .search-box { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -269,7 +291,7 @@
         <div class="hero-actions">
           <div id="overall-pill" class="overall-pill pill-green">🟢 載入檢查中…</div>
           <button id="refresh-btn" class="btn" type="button">🔄 即時重檢 GitHub 線上狀態</button>
-          <div id="live-status-text" class="live-note">快照建立：2026/12/06 17:32:34 (UTC+8)</div>
+          <div id="live-status-text" class="live-note">快照建立：2026/12/06 17:39:15 (UTC+8)</div>
         </div>
       </div>
 
@@ -302,7 +324,7 @@
   </div>
 
   <script>
-    const SNAPSHOT = {"generatedAt": "2026/12/06 17:32:34", "generatedIso": "2026-12-06T17:32:34.330963+08:00", "willPush": true, "saMaps": [{"label": "私人完整版（含憑證金額）", "relPath": "2027_南美不回頭大滿貫互動地圖.html", "localHref": "./2027_南美不回頭大滿貫互動地圖.html", "mtime": "2026/12/04 16:18:29", "mtimeIso": "2026-12-04T16:18:29.922035+08:00", "size": "1.66 MB", "blob": "b9b0c7f30b01111c7efb87f103ecdcca2583c36b", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "朋友分享版（本地原檔）", "relPath": "2027_南美不回頭大滿貫互動地圖_朋友分享版.html", "localHref": "./2027_南美不回頭大滿貫互動地圖_朋友分享版.html", "mtime": "2026/12/04 09:56:37", "mtimeIso": "2026-12-04T09:56:37.661710+08:00", "size": "1.63 MB", "blob": "a224a4887de10081550d9f2a73ea92cffa597b99", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "爸媽精美版（本地原檔）", "relPath": "2027_南美不回頭大滿貫互動地圖_爸媽精美版.html", "localHref": "./2027_南美不回頭大滿貫互動地圖_爸媽精美版.html", "mtime": "2026/12/04 09:56:38", "mtimeIso": "2026-12-04T09:56:38.957129+08:00", "size": "1.63 MB", "blob": "021cbf23918b3c917241799cc89be6be36d1b236", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "線上爸媽版（GitHub Pages）", "relPath": "github-pages-upload/index.html", "localHref": "./github-pages-upload/index.html", "mtime": "2026/12/04 09:56:38", "mtimeIso": "2026-12-04T09:56:38.957129+08:00", "size": "1.63 MB", "blob": "021cbf23918b3c917241799cc89be6be36d1b236", "remoteName": "index.html", "remoteBlob": "021cbf23918b3c917241799cc89be6be36d1b236", "publicUrl": "https://molin-food.github.io/south-america-map/", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "線上朋友版（GitHub Pages）", "relPath": "github-pages-upload/friends.html", "localHref": "./github-pages-upload/friends.html", "mtime": "2026/12/04 09:56:37", "mtimeIso": "2026-12-04T09:56:37.661710+08:00", "size": "1.63 MB", "blob": "a224a4887de10081550d9f2a73ea92cffa597b99", "remoteName": "friends.html", "remoteBlob": "a224a4887de10081550d9f2a73ea92cffa597b99", "publicUrl": "https://molin-food.github.io/south-america-map/friends.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "線上個人加密版（AES-256-GCM）", "relPath": "github-pages-upload/me.html", "localHref": "./github-pages-upload/me.html", "mtime": "2026/12/06 09:43:54", "mtimeIso": "2026-12-06T09:43:54.810848+08:00", "size": "2.33 MB", "blob": "4ef2d1e66f18265c375db7cb7733902177667d31", "remoteName": "me.html", "remoteBlob": "4ef2d1e66f18265c375db7cb7733902177667d31", "publicUrl": "https://molin-food.github.io/south-america-map/me.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "狀態總覽儀表板（本地完整版）", "relPath": "2027_南美與美食地圖_同步狀態總覽.html", "localHref": "./2027_南美與美食地圖_同步狀態總覽.html", "mtime": "2026/12/06 17:32:34", "mtimeIso": "2026-12-06T17:32:34.330963+08:00", "size": "即時生成", "blob": "", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 本地最新快照", "isSelfStatus": false}, {"label": "狀態總覽儀表板（公開線上版）", "relPath": "github-pages-upload/status.html", "localHref": "./github-pages-upload/status.html", "mtime": "2026/12/06 17:32:34", "mtimeIso": "2026-12-06T17:32:34.330963+08:00", "size": "即時生成", "blob": "", "remoteName": "status.html", "remoteBlob": "", "publicUrl": "https://molin-food.github.io/south-america-map/status.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": true}], "protoFiles": [{"project": "3D 地球儀原型", "name": "prototype/index.html", "mtime": "2026/12/04 15:05:10", "mtimeIso": "2026-12-04T15:05:10.274754+08:00", "size": "5.3 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/app.js", "mtime": "2026/12/04 15:07:46", "mtimeIso": "2026-12-04T15:07:46.229121+08:00", "size": "103.7 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/themes.js", "mtime": "2026/12/06 17:32:25", "mtimeIso": "2026-12-06T17:32:25.370241+08:00", "size": "38.0 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/styles.css", "mtime": "2026/12/04 15:05:08", "mtimeIso": "2026-12-04T15:05:08.993227+08:00", "size": "28.8 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/assets/mumu/ (16 張 256×256)", "mtime": "2026/12/02 19:23:07", "mtimeIso": "2026-12-02T19:23:07.458000+08:00", "size": "985.1 KB", "state": "synced", "statusText": "🟢 16/16 高畫質貼圖齊全"}], "foodFiles": [{"project": "美食部落格主站", "name": "index.html", "mtime": "2026/12/04 15:52:05", "mtimeIso": "2026-12-04T15:52:05.774504+08:00", "size": "100.0 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "data.js", "mtime": "2026/12/06 09:48:06", "mtimeIso": "2026-12-06T09:48:06.290548+08:00", "size": "4.32 MB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "diary.js", "mtime": "2026/12/06 09:47:59", "mtimeIso": "2026-12-06T09:47:59.214913+08:00", "size": "3.45 MB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "planner.js", "mtime": "2026/12/04 15:08:25", "mtimeIso": "2026-12-04T15:08:25.329623+08:00", "size": "155.0 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "photos.public.js", "mtime": "2026/12/02 14:10:17", "mtimeIso": "2026-12-02T14:10:17.224594+08:00", "size": "453.8 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "hours.js", "mtime": "2026/12/06 09:48:08", "mtimeIso": "2026-12-06T09:48:08.732360+08:00", "size": "103.8 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "metro.js", "mtime": "2026/11/18 11:07:10", "mtimeIso": "2026-11-18T11:07:10.638671+08:00", "size": "14.7 KB", "state": "synced", "statusText": "🟢 與遠端 main 一致"}, {"project": "美食部落格主站", "name": "meal_overrides.js", "mtime": "2026/11/20 16:35:35", "mtimeIso": "2026-11-20T16:35:35.448818+08:00", "size": "12.5 KB", "state": "synced", "statusText": "🟢 與遠端 main 一致"}], "foodDirtyCount": 42, "mdDocs": [{"category": "主控總表", "name": "2027_南美探險_完整修正版主控行程表.md", "mtime": "2026/12/05 23:48:51", "mtimeIso": "2026-12-05T23:48:51.937367+08:00", "size": "37.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "行前待辦", "name": "2027_南美探險_行前預訂與待辦Checklist.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.104693+08:00", "size": "14.2 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "健行裝備", "name": "2027_南美探險_健行裝備Checklist.md", "mtime": "2026/12/05 23:51:09", "mtimeIso": "2026-12-05T23:51:09.973047+08:00", "size": "28.4 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "旅行社包車", "name": "2027_南美探險_各地口碑旅行社與包車總整理.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.217802+08:00", "size": "20.7 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "巴塔哥尼亞租車", "name": "2027_南美探險_巴塔哥尼亞自排租車完整比價表.md", "mtime": "2026/12/01 11:08:45", "mtimeIso": "2026-12-01T11:08:45.518157+08:00", "size": "10.3 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "包團比價（秘玻智）", "name": "2027_南美包團比價_秘魯玻利維亞與阿塔卡馬.md", "mtime": "2026/12/02 22:34:02", "mtimeIso": "2026-12-02T22:34:02.264125+08:00", "size": "13.1 KB", "state": "warn", "statusText": "🟡 新增未備份至 Git"}, {"category": "包團比價（阿巴）", "name": "2027_南美包團比價_阿根廷與巴西.md", "mtime": "2026/12/06 00:22:30", "mtimeIso": "2026-12-06T00:22:30.542142+08:00", "size": "34.5 KB", "state": "warn", "statusText": "🟡 新增未備份至 Git"}, {"category": "除錯稽核報告", "name": "2027_南美探險_除錯稽核報告.md", "mtime": "2026/11/24 16:39:58", "mtimeIso": "2026-11-24T16:39:58.916049+08:00", "size": "13.7 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "專案規則", "name": "AGENTS.md", "mtime": "2026/12/06 17:29:36", "mtimeIso": "2026-12-06T17:29:36.838726+08:00", "size": "9.9 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/01_chile_0408_0417.md", "mtime": "2026/12/04 16:14:21", "mtimeIso": "2026-12-04T16:14:21.305901+08:00", "size": "15.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/02a_argentina_A_0418_0424.md", "mtime": "2026/11/24 20:50:18", "mtimeIso": "2026-11-24T20:50:18.553128+08:00", "size": "10.9 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "分區行程", "name": "sections/02b_argentina_B_0418_0424.md", "mtime": "2026/11/28 19:11:31", "mtimeIso": "2026-11-28T19:11:31.647226+08:00", "size": "13.8 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "分區行程", "name": "sections/03_iguazu_rio_0425_0427.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.334011+08:00", "size": "9.2 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/04_peru_0428_0504.md", "mtime": "2026/12/02 16:24:43", "mtimeIso": "2026-12-02T16:24:43.367120+08:00", "size": "16.0 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/05_bolivia_0505_0509.md", "mtime": "2026/12/04 16:14:36", "mtimeIso": "2026-12-04T16:14:36.886943+08:00", "size": "16.5 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/06_return_lax_0510_0513.md", "mtime": "2026/12/04 16:14:27", "mtimeIso": "2026-12-04T16:14:27.066234+08:00", "size": "8.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}], "audits": [{"ok": true, "label": "🛡️ 過期舊飯店殘留掃描：0 筆"}, {"ok": true, "label": "🔐 公開/原型機敏資訊掃描：0 筆"}, {"ok": true, "label": "🔑 me.html AES-256-GCM 加解密驗證：通過"}, {"ok": true, "label": "⚙️ 南美 3 版 JS 引擎一致（591eea52be1f）"}, {"ok": true, "label": "🌎 3D 原型對齊：南美 13 站 · 16/16 張 256px 姆姆"}], "repos": {"saPublic": {"sha": "36d2367432641c04f2e4aac403caf3f251fb1d73", "short": "36d2367", "date": "2026/12/06 09:44:25", "iso": "2026-12-06T01:44:25Z", "msg": "Sync single-pass flight Mumu animation, LA 603/602 booking & rebuilt me.html"}, "saPrivate": {"sha": "dfdf50646db643424e7ed1e5eec5d24d9ad634ce", "short": "dfdf506", "date": "2026/12/06 09:44:38", "msg": "Sync single-pass flight Mumu animation, LA 603/602 booking & rebuilt me.html"}, "protoLocal": {"sha": "ebd7e8708c5016ac3130d1e928c85987b5aeaf92", "short": "ebd7e87", "date": "2026/12/06 17:32:29", "msg": "Sync interactive maps, 3D prototype & status dashboard (2026-12-06 17:32)", "branch": "feature/3d-globe-prototype"}, "foodMainRemote": {"sha": "fa51530d9ac89093ffbb19a9edfd210fa9c2dccd", "short": "fa51530", "date": "2026/12/01 15:26:32", "iso": "2026-12-01T07:26:32Z", "msg": "Merge pull request #2 from molin-food/gsc-setup"}}};
+    const SNAPSHOT = {"generatedAt": "2026/12/06 17:39:15", "generatedIso": "2026-12-06T17:39:15.716541+08:00", "willPush": true, "saMaps": [{"label": "私人完整版（含憑證金額）", "relPath": "2027_南美不回頭大滿貫互動地圖.html", "localHref": "./2027_南美不回頭大滿貫互動地圖.html", "mtime": "2026/12/04 16:18:29", "mtimeIso": "2026-12-04T16:18:29.922035+08:00", "size": "1.66 MB", "blob": "b9b0c7f30b01111c7efb87f103ecdcca2583c36b", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "朋友分享版（本地原檔）", "relPath": "2027_南美不回頭大滿貫互動地圖_朋友分享版.html", "localHref": "./2027_南美不回頭大滿貫互動地圖_朋友分享版.html", "mtime": "2026/12/04 09:56:37", "mtimeIso": "2026-12-04T09:56:37.661710+08:00", "size": "1.63 MB", "blob": "a224a4887de10081550d9f2a73ea92cffa597b99", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "爸媽精美版（本地原檔）", "relPath": "2027_南美不回頭大滿貫互動地圖_爸媽精美版.html", "localHref": "./2027_南美不回頭大滿貫互動地圖_爸媽精美版.html", "mtime": "2026/12/04 09:56:38", "mtimeIso": "2026-12-04T09:56:38.957129+08:00", "size": "1.63 MB", "blob": "021cbf23918b3c917241799cc89be6be36d1b236", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 JS 引擎一致", "isSelfStatus": false}, {"label": "線上爸媽版（GitHub Pages）", "relPath": "github-pages-upload/index.html", "localHref": "./github-pages-upload/index.html", "mtime": "2026/12/04 09:56:38", "mtimeIso": "2026-12-04T09:56:38.957129+08:00", "size": "1.63 MB", "blob": "021cbf23918b3c917241799cc89be6be36d1b236", "remoteName": "index.html", "remoteBlob": "021cbf23918b3c917241799cc89be6be36d1b236", "publicUrl": "https://molin-food.github.io/south-america-map/", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "線上朋友版（GitHub Pages）", "relPath": "github-pages-upload/friends.html", "localHref": "./github-pages-upload/friends.html", "mtime": "2026/12/04 09:56:37", "mtimeIso": "2026-12-04T09:56:37.661710+08:00", "size": "1.63 MB", "blob": "a224a4887de10081550d9f2a73ea92cffa597b99", "remoteName": "friends.html", "remoteBlob": "a224a4887de10081550d9f2a73ea92cffa597b99", "publicUrl": "https://molin-food.github.io/south-america-map/friends.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "線上個人加密版（AES-256-GCM）", "relPath": "github-pages-upload/me.html", "localHref": "./github-pages-upload/me.html", "mtime": "2026/12/06 09:43:54", "mtimeIso": "2026-12-06T09:43:54.810848+08:00", "size": "2.33 MB", "blob": "4ef2d1e66f18265c375db7cb7733902177667d31", "remoteName": "me.html", "remoteBlob": "4ef2d1e66f18265c375db7cb7733902177667d31", "publicUrl": "https://molin-food.github.io/south-america-map/me.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": false}, {"label": "狀態總覽儀表板（本地完整版）", "relPath": "2027_南美與美食地圖_同步狀態總覽.html", "localHref": "./2027_南美與美食地圖_同步狀態總覽.html", "mtime": "2026/12/06 17:39:15", "mtimeIso": "2026-12-06T17:39:15.716541+08:00", "size": "即時生成", "blob": "", "remoteName": "", "remoteBlob": "", "publicUrl": "", "syncState": "synced", "syncLabel": "🟢 本地最新快照", "isSelfStatus": false}, {"label": "狀態總覽儀表板（公開線上版）", "relPath": "github-pages-upload/status.html", "localHref": "./github-pages-upload/status.html", "mtime": "2026/12/06 17:39:15", "mtimeIso": "2026-12-06T17:39:15.716541+08:00", "size": "即時生成", "blob": "", "remoteName": "status.html", "remoteBlob": "15b2cd84969e0b0f58e4dea3bed8f0eb1908c92e", "publicUrl": "https://molin-food.github.io/south-america-map/status.html", "syncState": "synced", "syncLabel": "🟢 同步推送中", "isSelfStatus": true}], "protoFiles": [{"project": "3D 地球儀原型", "name": "prototype/index.html", "mtime": "2026/12/04 15:05:10", "mtimeIso": "2026-12-04T15:05:10.274754+08:00", "size": "5.3 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/app.js", "mtime": "2026/12/04 15:07:46", "mtimeIso": "2026-12-04T15:07:46.229121+08:00", "size": "103.7 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/themes.js", "mtime": "2026/12/06 17:32:25", "mtimeIso": "2026-12-06T17:32:25.370241+08:00", "size": "38.0 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/styles.css", "mtime": "2026/12/04 15:05:08", "mtimeIso": "2026-12-04T15:05:08.993227+08:00", "size": "28.8 KB", "state": "synced", "statusText": "🟢 本地原型開發中 (feature/3d-globe-prototype)"}, {"project": "3D 地球儀原型", "name": "prototype/assets/mumu/ (16 張 256×256)", "mtime": "2026/12/02 19:23:07", "mtimeIso": "2026-12-02T19:23:07.458000+08:00", "size": "985.1 KB", "state": "synced", "statusText": "🟢 16/16 高畫質貼圖齊全"}], "foodFiles": [{"project": "美食部落格主站", "name": "index.html", "mtime": "2026/12/04 15:52:05", "mtimeIso": "2026-12-04T15:52:05.774504+08:00", "size": "100.0 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "data.js", "mtime": "2026/12/06 09:48:06", "mtimeIso": "2026-12-06T09:48:06.290548+08:00", "size": "4.32 MB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "diary.js", "mtime": "2026/12/06 09:47:59", "mtimeIso": "2026-12-06T09:47:59.214913+08:00", "size": "3.45 MB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "planner.js", "mtime": "2026/12/04 15:08:25", "mtimeIso": "2026-12-04T15:08:25.329623+08:00", "size": "155.0 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "photos.public.js", "mtime": "2026/12/02 14:10:17", "mtimeIso": "2026-12-02T14:10:17.224594+08:00", "size": "453.8 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "hours.js", "mtime": "2026/12/06 09:48:08", "mtimeIso": "2026-12-06T09:48:08.732360+08:00", "size": "103.8 KB", "state": "warn", "statusText": "🟡 本機有未發布更新"}, {"project": "美食部落格主站", "name": "metro.js", "mtime": "2026/11/18 11:07:10", "mtimeIso": "2026-11-18T11:07:10.638671+08:00", "size": "14.7 KB", "state": "synced", "statusText": "🟢 與遠端 main 一致"}, {"project": "美食部落格主站", "name": "meal_overrides.js", "mtime": "2026/11/20 16:35:35", "mtimeIso": "2026-11-20T16:35:35.448818+08:00", "size": "12.5 KB", "state": "synced", "statusText": "🟢 與遠端 main 一致"}], "foodDirtyCount": 43, "mdDocs": [{"category": "主控總表", "name": "2027_南美探險_完整修正版主控行程表.md", "mtime": "2026/12/05 23:48:51", "mtimeIso": "2026-12-05T23:48:51.937367+08:00", "size": "37.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "行前待辦", "name": "2027_南美探險_行前預訂與待辦Checklist.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.104693+08:00", "size": "14.2 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "健行裝備", "name": "2027_南美探險_健行裝備Checklist.md", "mtime": "2026/12/05 23:51:09", "mtimeIso": "2026-12-05T23:51:09.973047+08:00", "size": "28.4 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "旅行社包車", "name": "2027_南美探險_各地口碑旅行社與包車總整理.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.217802+08:00", "size": "20.7 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "巴塔哥尼亞租車", "name": "2027_南美探險_巴塔哥尼亞自排租車完整比價表.md", "mtime": "2026/12/01 11:08:45", "mtimeIso": "2026-12-01T11:08:45.518157+08:00", "size": "10.3 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "包團比價（秘玻智）", "name": "2027_南美包團比價_秘魯玻利維亞與阿塔卡馬.md", "mtime": "2026/12/02 22:34:02", "mtimeIso": "2026-12-02T22:34:02.264125+08:00", "size": "13.1 KB", "state": "warn", "statusText": "🟡 新增未備份至 Git"}, {"category": "包團比價（阿巴）", "name": "2027_南美包團比價_阿根廷與巴西.md", "mtime": "2026/12/06 00:22:30", "mtimeIso": "2026-12-06T00:22:30.542142+08:00", "size": "34.5 KB", "state": "warn", "statusText": "🟡 新增未備份至 Git"}, {"category": "除錯稽核報告", "name": "2027_南美探險_除錯稽核報告.md", "mtime": "2026/11/24 16:39:58", "mtimeIso": "2026-11-24T16:39:58.916049+08:00", "size": "13.7 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "專案規則", "name": "AGENTS.md", "mtime": "2026/12/06 17:29:36", "mtimeIso": "2026-12-06T17:29:36.838726+08:00", "size": "9.9 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "分區行程", "name": "sections/01_chile_0408_0417.md", "mtime": "2026/12/04 16:14:21", "mtimeIso": "2026-12-04T16:14:21.305901+08:00", "size": "15.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/02a_argentina_A_0418_0424.md", "mtime": "2026/11/24 20:50:18", "mtimeIso": "2026-11-24T20:50:18.553128+08:00", "size": "10.9 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "分區行程", "name": "sections/02b_argentina_B_0418_0424.md", "mtime": "2026/11/28 19:11:31", "mtimeIso": "2026-11-28T19:11:31.647226+08:00", "size": "13.8 KB", "state": "synced", "statusText": "🟢 已備份至私人倉庫"}, {"category": "分區行程", "name": "sections/03_iguazu_rio_0425_0427.md", "mtime": "2026/12/05 23:48:52", "mtimeIso": "2026-12-05T23:48:52.334011+08:00", "size": "9.2 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/04_peru_0428_0504.md", "mtime": "2026/12/02 16:24:43", "mtimeIso": "2026-12-02T16:24:43.367120+08:00", "size": "16.0 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/05_bolivia_0505_0509.md", "mtime": "2026/12/04 16:14:36", "mtimeIso": "2026-12-04T16:14:36.886943+08:00", "size": "16.5 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}, {"category": "分區行程", "name": "sections/06_return_lax_0510_0513.md", "mtime": "2026/12/04 16:14:27", "mtimeIso": "2026-12-04T16:14:27.066234+08:00", "size": "8.6 KB", "state": "warn", "statusText": "🟡 本機已更新待備份"}], "audits": [{"ok": true, "label": "🛡️ 過期舊飯店殘留掃描：0 筆"}, {"ok": true, "label": "🔐 公開/原型機敏資訊掃描：0 筆"}, {"ok": true, "label": "🔑 me.html AES-256-GCM 加解密驗證：通過"}, {"ok": true, "label": "⚙️ 南美 3 版 JS 引擎一致（591eea52be1f）"}, {"ok": true, "label": "🌎 3D 原型對齊：南美 13 站 · 16/16 張 256px 姆姆"}], "repos": {"saPublic": {"sha": "8c36a673ed2e04059d8986643fe1347d9b8f79f9", "short": "8c36a67", "date": "2026/12/06 17:32:48", "iso": "2026-12-06T09:32:48Z", "msg": "Sync interactive maps, 3D prototype & status dashboard (2026-12-06 17:32)"}, "saPrivate": {"sha": "25e20b2732137e7c34814e441c4fe818d9e88aa8", "short": "25e20b2", "date": "2026/12/06 17:32:58", "msg": "Sync interactive maps, 3D prototype & status dashboard (2026-12-06 17:32)"}, "protoLocal": {"sha": "ebd7e8708c5016ac3130d1e928c85987b5aeaf92", "short": "ebd7e87", "date": "2026/12/06 17:32:29", "msg": "Sync interactive maps, 3D prototype & status dashboard (2026-12-06 17:32)", "branch": "feature/3d-globe-prototype"}, "foodMainRemote": {"sha": "fa51530d9ac89093ffbb19a9edfd210fa9c2dccd", "short": "fa51530", "date": "2026/12/01 15:26:32", "iso": "2026-12-01T07:26:32Z", "msg": "Merge pull request #2 from molin-food/gsc-setup"}}};
     const PORTALS = [{"icon": "🗺️", "title": "南美爸媽版（公開）", "desc": "molin-food.github.io/south-america-map/", "url": "https://molin-food.github.io/south-america-map/", "tag": "Pages"}, {"icon": "🧭", "title": "南美朋友版（公開）", "desc": "south-america-map/friends.html", "url": "https://molin-food.github.io/south-america-map/friends.html", "tag": "Pages"}, {"icon": "🔐", "title": "南美個人加密版", "desc": "south-america-map/me.html", "url": "https://molin-food.github.io/south-america-map/me.html", "tag": "AES-GCM"}, {"icon": "🍜", "title": "美食部落格主站", "desc": "molin-food.github.io/", "url": "https://molin-food.github.io/", "tag": "主站"}, {"icon": "🌎", "title": "3D 地球儀原型（本機）", "desc": "localhost:8000/prototype/", "url": "http://localhost:8000/prototype/", "tag": "本機預覽"}, {"icon": "📦", "title": "GitHub：南美公開倉庫", "desc": "molin-food/south-america-map", "url": "https://github.com/molin-food/south-america-map", "tag": "GitHub"}, {"icon": "📦", "title": "GitHub：美食主站倉庫", "desc": "molin-food/molin-food.github.io", "url": "https://github.com/molin-food/molin-food.github.io", "tag": "GitHub"}];
     const IS_PUBLIC = true;
 
@@ -573,17 +595,16 @@
       btn.disabled = true;
       statusEl.textContent = `快照：${SNAPSHOT.generatedAt} ｜ 正在向 GitHub API 查驗最新狀態…`;
       try {
-        const [saC, saFiles, foodC] = await Promise.all([
+        const [saC, foodC] = await Promise.all([
           fetch("https://api.github.com/repos/molin-food/south-america-map/commits?per_page=1", { cache: "no-store" }),
-          fetch("https://api.github.com/repos/molin-food/south-america-map/contents", { cache: "no-store" }),
           fetch("https://api.github.com/repos/molin-food/molin-food.github.io/commits?per_page=1", { cache: "no-store" })
         ]);
-        if (!saC.ok || !saFiles.ok) throw new Error("GitHub API HTTP " + saC.status);
+        if (!saC.ok) throw new Error("GitHub API HTTP " + saC.status);
 
         const saCommits = await saC.json();
-        const saContents = await saFiles.json();
         const foodCommits = foodC.ok ? await foodC.json() : [];
 
+        let saContentsUrl = "https://api.github.com/repos/molin-food/south-america-map/contents";
         if (Array.isArray(saCommits) && saCommits[0]) {
           const c = saCommits[0];
           const iso = c.commit?.author?.date || "";
@@ -594,7 +615,11 @@
             date: fmtIsoTpe(iso),
             msg: (c.commit?.message || "").split("\n")[0]
           };
+          saContentsUrl += "?ref=" + encodeURIComponent(c.sha);
         }
+        const saFiles = await fetch(saContentsUrl, { cache: "no-store" });
+        if (!saFiles.ok) throw new Error("GitHub Contents API HTTP " + saFiles.status);
+        const saContents = await saFiles.json();
         if (Array.isArray(saContents)) {
           const m = {};
           saContents.forEach(item => { if (item && item.name) m[item.name] = item.sha; });
